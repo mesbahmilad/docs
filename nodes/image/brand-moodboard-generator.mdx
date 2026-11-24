@@ -1,0 +1,68 @@
+---
+title: "Brand Moodboard Generator"
+description: "Generate a 3×3 brand moodboard from a brand website, with optional product page."
+tags: ["Image", "Brand", "Workflow"]
+---
+
+# Brand Moodboard Generator
+
+Build a nine-tile brand moodboard from live website assets — no AI image generation. The node discovers images, extracts colors and typography, classifies assets with a vision model, and composes a 2400×2400 reference board for downstream ad workflows.
+
+---
+
+## When to Use It
+
+Use this node when you need an on-brand visual reference board before generating ad concepts:
+
+- **Six-concept Meta static batches** — connect as Image 2 to an image-edit node
+- **Brand research** — quick visual language snapshot from a brand site
+- **Showcase workflows** — automate moodboard creation from brand links
+
+**Skill level:** Intermediate  
+**Cost:** 350 credits per run (refunded if generation fails)
+
+---
+
+## Inputs
+
+| Input | Required | Description |
+|-------|----------|-------------|
+| Brand Website | Yes | Homepage or primary brand domain |
+| Product Page | No | A single product page URL. Focuses the board on that product: crawling skips other product/collection pages, packshots are capped at 2 tiles (3 without a focus product), and the remaining tiles favour campaign, lifestyle, detail and brand-story imagery. |
+
+Instagram is not a v1 source (platform IP blocks on Heroku). Brand site + product page cover the assets used for the board.
+
+Everything else — typography specimens, palette, include/exclude decisions — is inferred automatically from the sites by the discovery + vision pipeline.
+
+---
+
+## Outputs
+
+| Output | Description |
+|--------|-------------|
+| Moodboard image | Single 3×3 PNG (2400×2400 recommended) |
+| Manifest JSON | Per-tile category, source URL, alternates, flags |
+| Brand brief | Short extracted brand summary |
+
+---
+
+## Review Flow
+
+After generation completes:
+
+1. Open **Review & use moodboard** on the node
+2. Inspect flagged tiles and swap alternates if needed
+3. Click **Use moodboard** to approve before downstream use
+
+Use MCP `replace_moodboard_tile` to swap tiles programmatically.
+
+---
+
+## Downstream Wiring
+
+```
+Brand Moodboard Generator → image_input → image-edit node (Image 2)
+Product image_input ─────────────────────→ image-edit node (Image 1)
+```
+
+The product packshot stays separate; the moodboard excludes primary packshots discovered on product pages so they do not duplicate Image 1.
