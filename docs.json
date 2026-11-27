@@ -71,7 +71,8 @@
       {
         "group": "Integrations",
         "pages": [
-          "mcp/claude"
+          "mcp/claude",
+          "mcp/chatgpt"
         ]
       },
 

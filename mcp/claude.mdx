@@ -1,34 +1,248 @@
 ---
-title: "Using Wundernode with Claude (MCP)"
-description: "Connect Claude to Wundernode via MCP so Claude Code, Claude Desktop, or scheduled Claude tasks can build and run graphs on your account."
+title: "Using Wundernode with Claude"
+description: "Connect Claude to your Wundernode account so it can build graphs, add your media, run generations and report back the results."
 ---
 
-The Wundernode MCP server lets Claude (Claude Code, the Claude API, or a
-scheduled Claude task) build and run graphs on your account — the same
-operations the on-canvas copilot performs, exposed as
-[MCP](https://modelcontextprotocol.io) tools.
+Once connected, you can ask Claude in plain language to build and run
+Wundernode graphs for you. Claude works on your real account: the graphs it
+makes appear in Wundernode, and the generations it runs spend your credits.
 
-## Connect Claude
+Using ChatGPT instead? See [Using Wundernode with ChatGPT](/mcp/chatgpt).
 
-**claude.ai / Claude Desktop (recommended — no keys):** go to *Settings →
-Connectors → Add custom connector*, paste
-`https://app.wundernode.com/api/mcp`, and click Connect. You'll be sent to
-Wundernode to sign in (if needed) and approve access; that's it. Tokens are
-short-lived, scoped, and revocable — no secrets to store.
+## What Claude can do
 
-**Claude Code (also no keys):**
+- **Build graphs.** Create graphs and scenes, add and connect nodes, pick models and set prompts and settings.
+- **Add your media.** Bring images, video and audio into a graph from a file you attach or a public link.
+- **Run generations.** Run nodes, wait for them to finish and read the results.
+- **Keep characters and products consistent.** Create entities with reference images and attach them to nodes.
+- **Work with storyboards.** Import a storyboard, edit scenes and shots, and choose between candidate shots.
+- **Export.** Package a graph's results for download.
+- **Work in teams.** Create graphs inside a team and check the team's credit balance.
 
-```bash
-claude mcp add wundernode --transport http https://app.wundernode.com/api/mcp
+## Before you start
+
+- A Wundernode account. [Sign up or sign in](https://app.wundernode.com).
+- A Claude account. Setup takes about five minutes.
+
+Setup has two parts: [connect Claude](#step-1-connect-claude), then
+[let Claude upload and download files](#step-2-let-claude-upload-and-download-files).
+People often miss the second part, and without it Claude can't send your
+media to Wundernode.
+
+## Step 1: Connect Claude
+
+<Tabs>
+  <Tab title="claude.ai and Claude Desktop">
+    <Steps>
+      <Step title="Open Connectors">
+        In Claude, go to *Settings → Connectors* and choose **Add custom connector**.
+      </Step>
+      <Step title="Paste the Wundernode address">
+        Name it `Wundernode` and paste this address:
+
+        ```text
+        https://app.wundernode.com/api/mcp
+        ```
+      </Step>
+      <Step title="Connect and approve">
+        Click **Connect**. A Wundernode page opens: sign in if asked, then
+        approve access. There are no keys or passwords to copy.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Claude Code">
+    Add the server:
+
+    ```bash
+    claude mcp add wundernode --transport http https://app.wundernode.com/api/mcp
+    ```
+
+    Then run `/mcp` inside a session and pick **Authenticate** for
+    wundernode. Your browser opens the Wundernode approval page.
+
+    Claude Code runs on your own computer, so you can skip Step 2.
+  </Tab>
+</Tabs>
+
+### What you approve
+
+| Permission | What it allows |
+| --- | --- |
+| `graphs:read` | View your graphs and results |
+| `graphs:write` | Create and edit graphs, and add media to them |
+| `graphs:run` | Run generations. This spends credits. |
+
+Claude stays signed in after the one-time approval. A connection made this
+way can never create or manage API keys. To disconnect, remove the connector
+in Claude's *Settings → Connectors*.
+
+## Step 2: Let Claude upload and download files
+
+<Note>
+  This applies to claude.ai and Claude Desktop chats. Do it once per Claude
+  account.
+</Note>
+
+Claude handles files in a private workspace that can only reach websites you
+approve. Wundernode keeps your media at one address, so Claude needs
+permission to reach it. Without this step Claude can still build and run
+graphs, but it can't move files between your chat and Wundernode.
+
+<Steps>
+  <Step title="Open Claude's Capabilities settings">
+    In Claude, open *Settings → Capabilities*, or go straight to
+    [claude.ai/settings/capabilities](https://claude.ai/settings/capabilities).
+  </Step>
+  <Step title="Turn on internet access for files">
+    Make sure **Create and edit files** is on, then turn on
+    **Use the internet while making files**. Next to **Allowed websites**,
+    click **Manage**.
+
+    <Frame>
+      <img
+        src="/images/mcp/claude-capabilities.png"
+        alt="Claude's Capabilities settings with 'Use the internet while making files' switched on and the Manage button next to 'Allowed websites' highlighted"
+      />
+    </Frame>
+  </Step>
+  <Step title="Add Wundernode's address">
+    Copy this address:
+
+    ```text
+    d39mujgedhhp01.cloudfront.net
+    ```
+
+    Paste it into the **Add a website** box and click **Add**. It should
+    appear in the list below the box. You can leave **Which sites to allow**
+    on *Standard download sites only*.
+
+    <Frame>
+      <img
+        src="/images/mcp/claude-allowed-websites.png"
+        alt="Claude's Allowed websites page with d39mujgedhhp01.cloudfront.net added to the list"
+      />
+    </Frame>
+  </Step>
+  <Step title="Start a new chat and test it">
+    Open a new chat, attach any image, and send:
+
+    ```text
+    Create a new Wundernode graph called "Setup test", add the image I attached to it, and tell me in one sentence whether the upload worked.
+    ```
+
+    If Claude says the image was added, you're set. You can delete the
+    "Setup test" graph in Wundernode afterwards.
+  </Step>
+</Steps>
+
+<Tip>
+  Don't want to change settings? Give Claude a public link to your file
+  instead of attaching it. Wundernode downloads links itself, so Step 2 isn't
+  needed for those.
+</Tip>
+
+## Working with files
+
+**Sending media to Wundernode**
+
+| | |
+| --- | --- |
+| Images | PNG, JPEG, WebP, GIF |
+| Video | MP4, WebM |
+| Audio | MP3, WAV |
+| Largest file | 100 MB |
+
+You can attach a file to the chat or paste a public link to one. Links must
+point straight at the file and be reachable without signing in.
+
+**Getting results back**
+
+Every result Claude generates is saved in the graph. The simplest way to
+view and download results is to open the graph in
+[Wundernode](https://app.wundernode.com). Claude can also give you a link to
+each result, and with Step 2 done it can fetch result files itself, for
+example to look at an image and suggest changes.
+
+## Credits and limits
+
+- **Runs spend credits**, the same as running a node yourself. Building and
+  editing a graph is free.
+- **Team graphs spend the team's credits.** Ask Claude to check the team
+  balance before a large job.
+- **One run at a time on non-premium accounts.** Claude waits for a run to
+  finish before starting the next.
+- **Long generations keep going.** Claude checks back until a video or other
+  slow generation finishes. If you close the chat, the run still completes
+  and the result is in your graph.
+- **Ask for a cost check first** if you're unsure: "Tell me what you plan to
+  run before you run it."
+
+## Things to try
+
+```text
+Create a Wundernode graph that turns my attached product photo into three lifestyle images, and show me the results.
 ```
 
-then run `/mcp` inside a session and pick Authenticate for wundernode — your browser opens the same approval page.
+```text
+In my graph "Summer campaign", change the prompt on the text-to-image node to a sunset beach scene and run it again.
+```
 
-During authorization you grant three scopes: `graphs:read` (view graphs and results), `graphs:write` (create/edit graphs, upload assets), and `graphs:run` (run generations — spends credits). OAuth clients can never manage API keys.
+```text
+List my Wundernode graphs and tell me which ones I changed this week.
+```
 
-**API keys (stateless callers only):** Claude surfaces — including claude.ai scheduled tasks — keep OAuth tokens refreshed automatically after the one-time approval, so they don't need keys. Keys are for environments with no durable token store: ephemeral CI runners, raw API scripts, third-party automation platforms. Create one on the API Keys page in Settings and send it as a header — keys have full account access, so treat them like passwords and revoke when unused:
+```text
+Make a 5-second video from this image: https://example.com/photo.jpg
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Claude says the upload was blocked or the host is not allowed">
+    Step 2 isn't complete. Open *Settings → Capabilities → Allowed websites*
+    and check that the Wundernode address is in the list exactly as shown,
+    then start a new chat and try again.
+  </Accordion>
+  <Accordion title="I can't change the Capabilities settings">
+    On Team and Enterprise plans only an organization owner can change them,
+    in *Organization settings → Capabilities*. Ask your owner to add the
+    Wundernode address, or use a personal Claude account.
+  </Accordion>
+  <Accordion title="Claude says it can't see or use Wundernode">
+    Open *Settings → Connectors* and check that Wundernode is connected. If
+    it shows as disconnected, click **Connect** and approve again. In the
+    chat, make sure the Wundernode connector is switched on.
+  </Accordion>
+  <Accordion title="A run failed or nothing was generated">
+    Check your credit balance in Wundernode, then ask Claude what the error
+    was. On non-premium accounts a new run can't start while another is still
+    in progress.
+  </Accordion>
+  <Accordion title="Claude can't open a result">
+    Open the graph in Wundernode to view it. To let Claude fetch result
+    files, make sure the Wundernode address from Step 2 is added.
+  </Accordion>
+  <Accordion title="My file was rejected">
+    Check that it is one of the supported types and under 100 MB. For a
+    link, check that it opens the file directly in a private browser window.
+  </Accordion>
+</AccordionGroup>
+
+## API keys (for scripts and automation)
+
+Claude apps, including scheduled tasks on claude.ai, stay signed in on their
+own and don't need a key. Keys are for places that can't keep a sign-in:
+CI runners, your own scripts and third-party automation platforms.
+
+Create a key on the [API Keys page](https://app.wundernode.com/settings/api-keys)
+in Wundernode settings and send it as a header:
 
 ```bash
 claude mcp add wundernode --transport http https://app.wundernode.com/api/mcp \
   --header "Authorization: Bearer wk_YOUR_KEY"
 ```
+
+<Warning>
+  A key has full access to your account. Treat it like a password and delete
+  it when you no longer use it.
+</Warning>

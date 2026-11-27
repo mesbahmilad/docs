@@ -1,0 +1,157 @@
+---
+title: "Using Wundernode with ChatGPT"
+description: "Connect ChatGPT to your Wundernode account so it can build graphs, add your media, run generations and report back the results."
+---
+
+Once connected, you can ask ChatGPT in plain language to build and run
+Wundernode graphs for you. ChatGPT works on your real account: the graphs it
+makes appear in Wundernode, and the generations it runs spend your credits.
+
+Using Claude instead? See [Using Wundernode with Claude](/mcp/claude).
+
+## What ChatGPT can do
+
+- **Build graphs.** Create graphs and scenes, add and connect nodes, pick models and set prompts and settings.
+- **Add your media.** Bring images, video and audio into a graph.
+- **Run generations.** Run nodes, wait for them to finish and read the results.
+- **Keep characters and products consistent.** Create entities with reference images and attach them to nodes.
+- **Work with storyboards.** Import a storyboard, edit scenes and shots, and choose between candidate shots.
+- **Export.** Package a graph's results for download.
+- **Work in teams.** Create graphs inside a team and check the team's credit balance.
+
+## Before you start
+
+- A Wundernode account. [Sign up or sign in](https://app.wundernode.com).
+- ChatGPT on the web. Custom connections can't be set up from the mobile apps.
+- A ChatGPT plan that allows custom MCP servers. OpenAI currently offers
+  full access on Business, Enterprise and Edu, where a workspace admin or
+  owner may need to set it up for you. Check
+  [OpenAI's guide](https://help.openai.com/en/articles/12584461-developer-mode-apps-and-full-mcp-connectors-in-chatgpt-beta)
+  for your plan.
+
+## Connect ChatGPT
+
+<Steps>
+  <Step title="Open Plugins">
+    Go to [chatgpt.com/plugins](https://chatgpt.com/plugins), select the plus
+    button and choose **Add custom MCP server**.
+  </Step>
+  <Step title="Enter the Wundernode details">
+    Name it `Wundernode`. Under **Connection**, paste this as the server URL:
+
+    ```text
+    https://app.wundernode.com/api/mcp
+    ```
+
+    For authentication choose **OAuth**.
+  </Step>
+  <Step title="Create and sign in">
+    Accept the notice with **I understand and want to continue**, then select
+    **Create as a plugin**. A Wundernode page opens: sign in if asked, then
+    approve access. There are no keys or passwords to copy.
+  </Step>
+  <Step title="Install and test">
+    Install the new plugin. In a new chat, type `@`, pick Wundernode and send:
+
+    ```text
+    List my Wundernode graphs.
+    ```
+
+    If ChatGPT lists your graphs, you're set.
+  </Step>
+</Steps>
+
+### What you approve
+
+| Permission | What it allows |
+| --- | --- |
+| `graphs:read` | View your graphs and results |
+| `graphs:write` | Create and edit graphs, and add media to them |
+| `graphs:run` | Run generations. This spends credits. |
+
+A connection made this way can never create or manage API keys.
+
+## Using Wundernode in a chat
+
+- **Mention it.** Type `@` and pick Wundernode, or select **+** and choose
+  it. ChatGPT applies the selection to that message, so mention it again
+  when a later message needs Wundernode.
+- **Approve changes.** ChatGPT asks you to confirm actions that change
+  something, such as editing a graph or running a node. You can let it
+  remember your choice for the rest of the conversation.
+
+## Working with files
+
+**Sending media to Wundernode**
+
+| | |
+| --- | --- |
+| Images | PNG, JPEG, WebP, GIF |
+| Video | MP4, WebM |
+| Audio | MP3, WAV |
+| Largest file | 100 MB |
+
+You can attach a file to the chat or paste a public link to one. Links must
+point straight at the file and be reachable without signing in. Wundernode
+downloads links itself, so a link is the most reliable option for large
+files.
+
+**Getting results back**
+
+Every result ChatGPT generates is saved in the graph. The simplest way to
+view and download results is to open the graph in
+[Wundernode](https://app.wundernode.com). ChatGPT can also give you a link
+to each result.
+
+## Credits and limits
+
+- **Runs spend credits**, the same as running a node yourself. Building and
+  editing a graph is free.
+- **Team graphs spend the team's credits.** Ask ChatGPT to check the team
+  balance before a large job.
+- **One run at a time on non-premium accounts.** ChatGPT waits for a run to
+  finish before starting the next.
+- **Long generations keep going.** If you close the chat, the run still
+  completes and the result is in your graph.
+
+## Things to try
+
+```text
+@Wundernode Create a graph that turns my attached product photo into three lifestyle images, and show me the results.
+```
+
+```text
+@Wundernode In my graph "Summer campaign", change the prompt on the text-to-image node to a sunset beach scene and run it again.
+```
+
+```text
+@Wundernode Make a 5-second video from this image: https://example.com/photo.jpg
+```
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="I don't see Add custom MCP server">
+    Your plan or workspace may not allow it. On Business, Enterprise and Edu
+    workspaces, ask an admin or owner to add Wundernode or give you
+    permission to.
+  </Accordion>
+  <Accordion title="ChatGPT doesn't use Wundernode">
+    Mention it in the message with `@`. The selection applies to one message
+    at a time.
+  </Accordion>
+  <Accordion title="Wundernode is missing a feature that was just released">
+    Open the connection at [chatgpt.com/plugins](https://chatgpt.com/plugins),
+    select **Refresh**, then start a new chat. In a workspace, an admin has
+    to publish the update.
+  </Accordion>
+  <Accordion title="A run failed or nothing was generated">
+    Check your credit balance in Wundernode, then ask ChatGPT what the error
+    was. On non-premium accounts a new run can't start while another is still
+    in progress.
+  </Accordion>
+  <Accordion title="My file was rejected">
+    Check that it is one of the supported types and under 100 MB. For a
+    link, check that it opens the file directly in a private browser window.
+  </Accordion>
+</AccordionGroup>
