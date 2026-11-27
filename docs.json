@@ -13,16 +13,39 @@
     "dark": "/assets/favicon-dark.png"
   },
   "colors": {
-    "primary": "#4F46E5",
-    "light": "#6D28D9",
-    "dark": "#312E81"
+    "primary": "#B4470A",
+    "light": "#FF7A1A",
+    "dark": "#B4470A"
+  },
+  "appearance": {
+    "default": "system"
+  },
+  "background": {
+    "color": {
+      "light": "#F4F4F1",
+      "dark": "#0B0B0A"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Bricolage Grotesque",
+      "weight": 700
+    },
+    "body": {
+      "family": "Inter"
+    }
   },
   "icons": {
     "library": "lucide"
   },
   "styling": {
     "eyebrows": "breadcrumbs",
-    "codeblocks": { "theme": "github-light" }
+    "codeblocks": {
+      "theme": {
+        "light": "github-light",
+        "dark": "github-dark"
+      }
+    }
   },
   "topbarCta": {
     "label": "Open Wundernode",
